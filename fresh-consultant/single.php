@@ -4,14 +4,9 @@
  */
 get_header();
 the_post();
-?>
 
-<section class="hero hero--page">
-	<div class="container">
-		<p class="hero-kicker"><?php echo esc_html( get_the_date() ); ?></p>
-		<h1><?php the_title(); ?></h1>
-	</div>
-</section>
+get_template_part( 'template-parts/hero', null, array( 'title' => get_the_title(), 'kicker' => get_the_date(), 'size' => 'sm' ) );
+?>
 
 <div class="container page-content">
 	<article class="panel prose">

@@ -3,13 +3,9 @@
  * Halaman 404.
  */
 get_header();
-?>
 
-<section class="hero hero--page">
-	<div class="container">
-		<h1>Halaman Tidak Ditemukan</h1>
-	</div>
-</section>
+get_template_part( 'template-parts/hero', null, array( 'title' => 'Halaman Tidak Ditemukan', 'size' => 'sm' ) );
+?>
 
 <div class="container page-content">
 	<div class="panel prose">

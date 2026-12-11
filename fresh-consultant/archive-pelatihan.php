@@ -20,12 +20,16 @@ $sections = array(
 );
 ?>
 
-<section class="hero hero--archive">
-	<div class="container">
-		<p class="hero-kicker">Program Pelatihan</p>
-		<h1>Kembangkan Kompetensi, Siapkan Diri untuk Tantangan Profesional</h1>
-	</div>
-</section>
+<?php
+get_template_part(
+	'template-parts/hero',
+	null,
+	array(
+		'kicker' => 'Program Pelatihan',
+		'title'  => 'Kembangkan Kompetensi, Siapkan Diri untuk Tantangan Profesional',
+	)
+);
+?>
 
 <section class="container search-wrap">
 	<form class="search-card" method="get" action="<?php echo esc_url( get_post_type_archive_link( 'pelatihan' ) ); ?>">

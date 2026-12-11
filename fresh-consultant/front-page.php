@@ -1,17 +1,22 @@
 <?php
 /**
- * Beranda sederhana: hero + pelatihan terbaru.
+ * Beranda: hero + pelatihan terbaru.
  */
 get_header();
-?>
 
-<section class="hero hero--archive">
-	<div class="container">
-		<p class="hero-kicker">PT Fresh Galang Mandiri</p>
-		<h1>Pelatihan &amp; Sertifikasi K3 untuk Tenaga Kerja Profesional</h1>
-		<a class="btn btn-light" href="<?php echo esc_url( get_post_type_archive_link( 'pelatihan' ) ); ?>">Lihat Program Pelatihan</a>
-	</div>
-</section>
+get_template_part(
+	'template-parts/hero',
+	null,
+	array(
+		'kicker' => 'PT Fresh Galang Mandiri',
+		'title'  => 'Pelatihan &amp; Sertifikasi K3 untuk Tenaga Kerja Profesional',
+		'cta'    => array(
+			'label' => 'Lihat Program Pelatihan',
+			'url'   => get_post_type_archive_link( 'pelatihan' ),
+		),
+	)
+);
+?>
 
 <section class="container list-section">
 	<h2 class="section-title reveal">Pelatihan Terbaru</h2>
