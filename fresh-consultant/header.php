@@ -26,7 +26,7 @@
 				)
 			);
 			?>
-			<a class="btn btn-primary nav-cta" href="<?php echo esc_url( home_url( '/pendaftaran/' ) ); ?>">Hubungi Kami</a>
+			<a class="btn btn-primary nav-cta" href="<?php echo esc_url( fc_registration_url() ); ?>">Hubungi Kami</a>
 		</nav>
 	</div>
 </header>

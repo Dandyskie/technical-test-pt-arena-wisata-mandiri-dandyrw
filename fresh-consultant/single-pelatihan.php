@@ -21,21 +21,23 @@ $lists = array(
 );
 ?>
 
-<section class="hero hero--single">
-	<div class="container hero-grid">
-		<div class="hero-text">
-			<?php if ( $jenis ) : ?><span class="chip chip-light"><?php echo esc_html( $jenis ); ?></span><?php endif; ?>
-			<h1><?php the_title(); ?></h1>
-			<p class="hero-meta">
-				<?php echo esc_html( implode( ' • ', array_filter( array( $mode, $lokasi, $durasi ) ) ) ); ?>
-			</p>
-			<a class="btn btn-light" href="<?php echo esc_url( add_query_arg( 'pelatihan', $pid, home_url( '/pendaftaran/' ) ) ); ?>">Daftar Pelatihan</a>
-		</div>
-		<div class="hero-media">
-			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/image/engineer-image.jpeg' ); ?>" alt="Pekerja konstruksi menggunakan tablet" width="1752" height="2336" decoding="async">
-		</div>
-	</div>
-</section>
+<?php
+get_template_part(
+	'template-parts/hero',
+	null,
+	array(
+		'chip'  => $jenis,
+		'title' => get_the_title(),
+		'meta'  => implode( ' • ', array_filter( array( $mode, $lokasi, $durasi ) ) ),
+		'cta'   => array(
+			'label' => 'Daftar Pelatihan',
+			'url'   => fc_registration_url( $pid ),
+		),
+		'media' => fc_image( 'engineer-image.jpeg' ),
+		'size'  => 'sm',
+	)
+);
+?>
 
 <div class="container single-layout">
 	<div class="single-main">

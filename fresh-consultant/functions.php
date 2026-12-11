@@ -19,6 +19,17 @@ function fc_page_url( $slug ) {
 	return $page ? get_permalink( $page ) : '#';
 }
 
+/** URL file di assets/image/. */
+function fc_image( $file ) {
+	return get_template_directory_uri() . '/assets/image/' . ltrim( $file, '/' );
+}
+
+/** Link ke halaman pendaftaran untuk satu pelatihan (param `training`, bukan `pelatihan`). */
+function fc_registration_url( $training_id = 0 ) {
+	$url = fc_page_url( 'pendaftaran' );
+	return $training_id ? add_query_arg( 'training', (int) $training_id, $url ) : $url;
+}
+
 /** Menu cadangan kalau menu belum dibuat di dashboard. */
 function fc_fallback_menu() {
 	$items = array(
@@ -51,6 +62,12 @@ function fc_setup() {
 }
 add_action( 'after_setup_theme', 'fc_setup' );
 
+/** Versi aset = waktu ubah file, supaya browser selalu memuat versi terbaru. */
+function fc_asset_ver( $path ) {
+	$file = get_template_directory() . '/' . $path;
+	return file_exists( $file ) ? (string) filemtime( $file ) : FC_VERSION;
+}
+
 function fc_assets() {
 	wp_enqueue_style(
 		'fc-fonts',
@@ -58,7 +75,7 @@ function fc_assets() {
 		array(),
 		null
 	);
-	wp_enqueue_style( 'fc-main', get_template_directory_uri() . '/assets/css/main.css', array( 'fc-fonts' ), FC_VERSION );
-	wp_enqueue_script( 'fc-main', get_template_directory_uri() . '/assets/js/main.js', array(), FC_VERSION, true );
+	wp_enqueue_style( 'fc-main', get_template_directory_uri() . '/assets/css/main.css', array( 'fc-fonts' ), fc_asset_ver( 'assets/css/main.css' ) );
+	wp_enqueue_script( 'fc-main', get_template_directory_uri() . '/assets/js/main.js', array(), fc_asset_ver( 'assets/js/main.js' ), true );
 }
 add_action( 'wp_enqueue_scripts', 'fc_assets' );
