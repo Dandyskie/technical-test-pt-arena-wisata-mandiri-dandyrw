@@ -81,7 +81,7 @@ function fc_seed_trainings() {
 }
 
 function fc_seed_pages() {
-	if ( get_option( 'fc_seeded_pages_v2' ) ) {
+	if ( get_option( 'fc_seeded_pages_v3' ) ) {
 		return;
 	}
 
@@ -93,9 +93,9 @@ function fc_seed_pages() {
 			'',
 		),
 		'artikel'      => array( 'Artikel', 'Artikel dan informasi seputar K3.', '' ),
-		'aktivitas'    => array( 'Aktivitas', 'Dokumentasi kegiatan pelatihan dan sertifikasi kami.', 'page-aktivitas.php' ),
-		'kontak'       => array( 'Kontak', 'Hubungi kami untuk konsultasi kebutuhan pelatihan Anda.', '' ),
-		'pendaftaran'  => array( 'Pendaftaran Pelatihan', '', 'page-pendaftaran.php' ),
+		'aktivitas'    => array( 'Aktivitas', 'Dokumentasi kegiatan pelatihan dan sertifikasi kami.', 'page-templates/aktivitas.php' ),
+		'kontak'       => array( 'Kontak', 'Hubungi kami untuk konsultasi kebutuhan pelatihan Anda.', 'page-templates/kontak.php' ),
+		'pendaftaran'  => array( 'Pendaftaran Pelatihan', '', 'page-templates/pendaftaran.php' ),
 	);
 
 	$ids = array();
@@ -128,7 +128,17 @@ function fc_seed_pages() {
 	update_option( 'page_for_posts', $ids['artikel'] );
 	update_option( 'permalink_structure', '/%postname%/' );
 
-	// Artikel contoh.
+	// Artikel contoh (flag fc_seeded_pages_v2 = artikel sudah pernah dibuat).
+	if ( ! get_option( 'fc_seeded_pages_v2' ) ) {
+		fc_seed_articles();
+		update_option( 'fc_seeded_pages_v2', 1 );
+	}
+
+	update_option( 'fc_seeded_pages_v3', 1 );
+	flush_rewrite_rules();
+}
+
+function fc_seed_articles() {
 	$articles = array(
 		'Mengenal Sertifikasi Ahli K3 Umum dan Manfaatnya bagi Perusahaan' => 'Sertifikasi Ahli K3 Umum menjadi salah satu syarat penting bagi perusahaan yang ingin memastikan penerapan keselamatan kerja berjalan sesuai regulasi. Artikel ini membahas siapa yang perlu mengikuti, alur pelatihan, dan manfaat yang diperoleh.',
 		'5 Langkah Identifikasi Bahaya di Area Kerja'                      => 'Identifikasi bahaya adalah langkah awal manajemen risiko. Mulai dari inspeksi area, mengumpulkan masukan pekerja, menilai tingkat risiko, menentukan pengendalian, hingga melakukan peninjauan berkala.',
@@ -151,9 +161,6 @@ function fc_seed_pages() {
 			)
 		);
 	}
-
-	update_option( 'fc_seeded_pages_v2', 1 );
-	flush_rewrite_rules();
 }
 
 function fc_seed_all() {
@@ -163,5 +170,5 @@ function fc_seed_all() {
 }
 add_action( 'init', 'fc_seed_all', 30 );
 add_action( 'after_switch_theme', function () {
-	delete_option( 'fc_seeded_pages_v2' );
+	delete_option( 'fc_seeded_pages_v3' );
 } );
